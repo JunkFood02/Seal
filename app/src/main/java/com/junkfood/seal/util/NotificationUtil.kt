@@ -198,6 +198,7 @@ object NotificationUtil {
             .setSmallIcon(R.drawable.ic_stat_seal)
             .setContentTitle(title)
             .setContentText(context.getString(textId))
+            .setStyle(NotificationCompat.BigTextStyle().bigText(context.getString(textId)))
             .setOngoing(false)
             .addAction(
                 R.drawable.outline_content_copy_24,
