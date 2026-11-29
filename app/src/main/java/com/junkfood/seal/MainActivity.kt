@@ -62,7 +62,7 @@ class MainActivity : AppCompatActivity() {
 
         return when (intent.action) {
             Intent.ACTION_VIEW -> {
-                intent.dataString
+                intent.dataString?.let { matchUrlFromSharedText(it) }?.takeIf { it.isNotEmpty() }
             }
 
             Intent.ACTION_SEND -> {
