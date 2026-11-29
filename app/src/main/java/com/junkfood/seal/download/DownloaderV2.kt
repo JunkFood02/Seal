@@ -2,6 +2,8 @@ package com.junkfood.seal.download
 
 import android.app.PendingIntent
 import android.content.Context
+import android.os.Build
+import android.os.Environment
 import android.util.Log
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.snapshotFlow
@@ -41,6 +43,20 @@ import org.koin.core.component.KoinComponent
 private const val TAG = "DownloaderV2"
 
 private const val MAX_CONCURRENCY = 3
+
+/**
+ * Without All files access, Android blocks opening files in Download/ that another app created,
+ * such as a copy left by an earlier install. yt-dlp then fails with "Permission denied", so say
+ * what to do about it.
+ */
+private fun downloadErrorTextId(throwable: Throwable): Int =
+    if (
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.R &&
+            !Environment.isExternalStorageManager() &&
+            throwable.message?.contains("Permission denied") == true
+    )
+        R.string.download_error_permission_denied
+    else R.string.download_error_msg
 
 interface DownloaderV2 {
     fun getTaskStateMap(): SnapshotStateMap<Task, Task.State>
@@ -340,7 +356,7 @@ class DownloaderV2Impl(private val appContext: Context) : DownloaderV2, KoinComp
                         downloadState = Error(throwable = throwable, action = Download)
                         NotificationUtil.notifyError(
                             title = viewState.title,
-                            textId = R.string.download_error_msg,
+                            textId = downloadErrorTextId(throwable),
                             notificationId = notificationId,
                             report = throwable.stackTraceToString(),
                         )
@@ -430,7 +446,7 @@ class DownloaderV2Impl(private val appContext: Context) : DownloaderV2, KoinComp
                         downloadState = Error(throwable = throwable, action = Download)
                         NotificationUtil.notifyError(
                             title = viewState.title,
-                            textId = R.string.download_error_msg,
+                            textId = downloadErrorTextId(throwable),
                             notificationId = notificationId,
                             report = throwable.stackTraceToString(),
                         )
