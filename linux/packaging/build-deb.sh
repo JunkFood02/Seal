@@ -6,7 +6,19 @@ LINUX_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 REPO_ROOT="$(cd "${LINUX_DIR}/.." && pwd)"
 
 PKG_NAME="seal-linux"
-VERSION="1.1.0"
+VERSION="${PACKAGE_VERSION:-}"
+if [[ -z "${VERSION}" ]]; then
+  TAG_VERSION="$(git -C "${REPO_ROOT}" describe --tags --exact-match HEAD 2>/dev/null || true)"
+  if [[ "${TAG_VERSION}" == v* ]]; then
+    VERSION="${TAG_VERSION#v}"
+  else
+    VERSION="$(sed -n 's/.*<release version="\([^"]*\)".*/\1/p' "${SCRIPT_DIR}/io.github.iamggd.SealLinux.metainfo.xml" | head -n 1)"
+  fi
+fi
+if [[ ! "${VERSION}" =~ ^[0-9]+([.][0-9A-Za-z]+)*([+~_-][0-9A-Za-z.+~_-]+)?$ ]]; then
+  echo "Error: invalid package version '${VERSION}'. Set PACKAGE_VERSION or build from a v* tag." >&2
+  exit 1
+fi
 ARCH="all"
 
 BUILD_ROOT="${REPO_ROOT}/build/deb/${PKG_NAME}_${VERSION}_${ARCH}"
@@ -50,6 +62,8 @@ install -m 0644 \
 install -m 0644 \
   "${SCRIPT_DIR}/io.github.iamggd.SealLinux.metainfo.xml" \
   "${BUILD_ROOT}/usr/share/metainfo/io.github.iamggd.SealLinux.metainfo.xml"
+sed -i -E "s/(<release version=\")[^\"]+/\\1${VERSION}/" \
+  "${BUILD_ROOT}/usr/share/metainfo/io.github.iamggd.SealLinux.metainfo.xml"
 
 gzip -9n -c "${SCRIPT_DIR}/seal-linux.1" > "${BUILD_ROOT}/usr/share/man/man1/seal-linux.1.gz"
 chmod 0644 "${BUILD_ROOT}/usr/share/man/man1/seal-linux.1.gz"
@@ -67,8 +81,8 @@ License: GPL-3.0-or-later
 EOF
 chmod 0644 "${BUILD_ROOT}/usr/share/doc/${PKG_NAME}/copyright"
 
-cat > "${BUILD_ROOT}/usr/share/doc/${PKG_NAME}/changelog.Debian" <<'EOF'
-seal-linux (1.1.0) noble; urgency=medium
+cat > "${BUILD_ROOT}/usr/share/doc/${PKG_NAME}/changelog.Debian" <<EOF
+seal-linux (${VERSION}) noble; urgency=medium
 
   * Add 10 trending UI themes (Catppuccin, Tokyo Night, Dracula, Nord, etc.).
   * Add metadata preview, playlist item selector, concurrent jobs, trim, SponsorBlock.
