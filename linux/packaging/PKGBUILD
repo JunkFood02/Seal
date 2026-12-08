@@ -1,0 +1,51 @@
+# Maintainer: iamggd <iamggd@users.noreply.github.com>
+pkgname=seal-linux
+pkgver=1.1.0
+pkgrel=1
+pkgdesc="Native GTK 4 video and audio downloader powered by yt-dlp"
+arch=('any')
+url="https://github.com/iamggd/Seal-linux"
+license=('GPL-3.0-or-later')
+depends=('python' 'python-gobject' 'gtk4' 'yt-dlp')
+optdepends=(
+  'ffmpeg: merge high-resolution video/audio, trim clips, and embed metadata'
+  'aria2: accelerated multi-connection downloads'
+)
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('SKIP')
+
+package() {
+  cd "${srcdir}/Seal-linux-${pkgver}"
+
+  install -d "${pkgdir}/usr/lib/seal-linux"
+  cp -a linux/seal_linux "${pkgdir}/usr/lib/seal-linux/"
+  find "${pkgdir}/usr/lib/seal-linux" -name "__pycache__" -type d -exec rm -rf {} +
+
+  install -d "${pkgdir}/usr/bin"
+  cat > "${pkgdir}/usr/bin/seal-linux" <<'EOF'
+#!/usr/bin/python3
+import sys
+
+sys.path.insert(0, "/usr/lib/seal-linux")
+
+from seal_linux.app import main
+
+raise SystemExit(main(sys.argv))
+EOF
+  chmod 0755 "${pkgdir}/usr/bin/seal-linux"
+
+  install -Dm0644 linux/packaging/seal-linux.desktop \
+    "${pkgdir}/usr/share/applications/seal-linux.desktop"
+  install -Dm0644 linux/packaging/io.github.iamggd.SealLinux.metainfo.xml \
+    "${pkgdir}/usr/share/metainfo/io.github.iamggd.SealLinux.metainfo.xml"
+  install -Dm0644 linux/assets/seal-linux.png \
+    "${pkgdir}/usr/share/icons/hicolor/512x512/apps/seal-linux.png"
+  install -Dm0644 linux/assets/seal-linux.svg \
+    "${pkgdir}/usr/share/icons/hicolor/scalable/apps/seal-linux.svg"
+
+  install -d "${pkgdir}/usr/share/man/man1"
+  gzip -9n -c linux/packaging/seal-linux.1 > "${pkgdir}/usr/share/man/man1/seal-linux.1.gz"
+  chmod 0644 "${pkgdir}/usr/share/man/man1/seal-linux.1.gz"
+
+  install -Dm0644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+}

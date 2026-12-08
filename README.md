@@ -54,20 +54,52 @@
 
 ---
 
-## ⬇️ Installation (Linux Mint / Ubuntu / Debian)
+## ⬇️ Installation (All Linux Distros)
 
-### Option 1: Install `.deb` from Releases
-1. Download the latest `seal-linux_*_all.deb` from [GitHub Releases](https://github.com/iamggd/Seal-linux/releases) (or the [GitHub Actions](https://github.com/iamggd/Seal-linux/actions/workflows/linux-deb.yml) artifact).
+### Debian / Ubuntu / Linux Mint (`.deb`)
+1. Download `seal-linux_*_all.deb` from [GitHub Releases](https://github.com/iamggd/Seal-linux/releases) (or [Actions](https://github.com/iamggd/Seal-linux/actions/workflows/linux-deb.yml)).
 2. Install via `apt` so dependencies are resolved automatically:
    ```bash
    sudo apt install ./seal-linux_1.1.0_all.deb
    ```
-3. Launch **Seal Linux** from your application menu, or run:
+
+### Fedora / RHEL / openSUSE (`.rpm`)
+1. Install runtime dependencies:
    ```bash
-   seal-linux
+   # Fedora / RHEL
+   sudo dnf install python3 python3-gobject gtk4 yt-dlp ffmpeg
+   # openSUSE
+   sudo zypper install python3 python3-gobject gtk4 yt-dlp ffmpeg
+   ```
+2. Install the `.rpm` from [GitHub Releases](https://github.com/iamggd/Seal-linux/releases):
+   ```bash
+   sudo dnf install ./seal-linux-1.1.0-1.noarch.rpm
    ```
 
-> **Tip:** On first launch, if your header badge shows an old `yt-dlp` version (such as `2024.04.09`), click **Update yt-dlp** in the top bar once. Also install `ffmpeg` (`sudo apt install ffmpeg`) for merging 1080p/4K streams, audio extraction, and clip trimming.
+### Arch Linux / Manjaro / EndeavourOS (`PKGBUILD`)
+```bash
+git clone https://github.com/iamggd/Seal-linux.git
+cd Seal-linux/linux/packaging
+makepkg -si
+```
+
+### Any Linux Distro (Universal Installer)
+Install dependencies (`python3`, `PyGObject`, `gtk4`, `yt-dlp`, `ffmpeg`), then run:
+```bash
+git clone https://github.com/iamggd/Seal-linux.git
+cd Seal-linux
+# User-local install (~/.local, no sudo needed):
+bash linux/packaging/install.sh --user
+# Or system-wide (/usr/local):
+sudo bash linux/packaging/install.sh --system
+```
+
+### Flatpak (Experimental Manifest)
+```bash
+flatpak-builder --user --install --force-clean build-flatpak linux/packaging/io.github.iamggd.SealLinux.yml
+```
+
+> **Tip:** On first launch, if your header badge shows an old `yt-dlp` version (such as `2024.04.09`), click **Update yt-dlp** in the top bar once. Also install `ffmpeg` for merging 1080p/4K streams, audio extraction, and clip trimming.
 
 ---
 
