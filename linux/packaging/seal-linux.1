@@ -1,0 +1,37 @@
+.TH SEAL-LINUX 1 "December 2026" "seal-linux 1.1.0" "User Commands"
+.SH NAME
+seal-linux \- native GTK 4 desktop GUI frontend for yt-dlp
+.SH SYNOPSIS
+.B seal-linux
+[\fIURL\fR...]
+.SH DESCRIPTION
+.B seal-linux
+is a GTK 4 desktop video and audio downloader powered by
+.BR yt-dlp (1).
+When launched while an instance is already running, any
+.I URL
+arguments are forwarded to the active window queue.
+.SH FEATURES
+.IP \(bu 2
+Video and playlist metadata preview with selective item queueing
+.IP \(bu 2
+10 built-in trending color themes plus native GTK theme support
+.IP \(bu 2
+Concurrent download queue (1 to 3 parallel jobs)
+.IP \(bu 2
+Clip trimming, SponsorBlock segment removal, subtitle/metadata embedding
+.IP \(bu 2
+Built-in one-click yt-dlp updater and browser cookie import
+.SH FILES
+.TP
+.I ~/.config/seal-linux/settings.json
+Persisted user preferences.
+.TP
+.I ~/.local/share/seal-linux/history.json
+Download history database.
+.TP
+.I ~/.local/share/seal-linux/bin/yt-dlp
+User-updated standalone yt-dlp binary (takes precedence over system yt-dlp).
+.SH SEE ALSO
+.BR yt-dlp (1),
+.BR ffmpeg (1)

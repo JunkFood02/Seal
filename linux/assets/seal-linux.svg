@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Squircle background gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D2137"/>
+      <stop offset="52%" stop-color="#0E4D7B"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+
+    <!-- Soft ambient glow behind seal -->
+    <radialGradient id="auraGrad" cx="50%" cy="42%" r="45%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Seal body shading -->
+    <linearGradient id="sealBodyGrad" x1="35%" y1="10%" x2="70%" y2="95%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+
+    <!-- Seal muzzle / belly highlight -->
+    <linearGradient id="muzzleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+
+    <!-- Ocean wave gradient -->
+    <linearGradient id="waveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="waveGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#0F766E" stop-opacity="0.65"/>
+    </linearGradient>
+
+    <!-- Download badge gradient -->
+    <linearGradient id="badgeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#14B8A6"/>
+    </linearGradient>
+
+    <!-- Clip to squircle -->
+    <clipPath id="squircleClip">
+      <rect x="28" y="24" width="456" height="456" rx="108" ry="108"/>
+    </clipPath>
+
+    <!-- Drop shadow filter -->
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#041222" flood-opacity="0.38"/>
+    </filter>
+  </defs>
+
+  <!-- GNOME/Linux bottom edge bevel -->
+  <rect x="28" y="34" width="456" height="456" rx="108" ry="108" fill="#071526"/>
+
+  <!-- Main squircle container -->
+  <g clip-path="url(#squircleClip)">
+    <rect x="28" y="24" width="456" height="456" rx="108" ry="108" fill="url(#bgGrad)"/>
+    <circle cx="256" cy="215" r="220" fill="url(#auraGrad)"/>
+
+    <!-- Back ocean wave -->
+    <path d="M 28 362 C 118 326, 198 394, 286 356 C 364 322, 424 366, 484 342 L 484 480 L 28 480 Z"
+          fill="url(#waveGrad1)"/>
+
+    <!-- Stylized Seal Character -->
+    <g filter="url(#softShadow)">
+      <!-- Rounded torso / shoulders emerging from waves -->
+      <path d="M 118 484
+               C 120 330, 150 250, 174 202
+               C 172 132, 212 88, 256 88
+               C 300 88, 340 132, 338 202
+               C 362 250, 392 330, 394 484 Z"
+            fill="url(#sealBodyGrad)"/>
+
+      <!-- Left & right subtle flippers -->
+      <path d="M 150 318 C 118 324, 102 350, 114 374 C 126 392, 156 382, 168 358 Z"
+            fill="#E2E8F0"/>
+      <path d="M 362 318 C 394 324, 410 350, 398 374 C 386 392, 356 382, 344 358 Z"
+            fill="#E2E8F0"/>
+
+      <!-- Soft chest highlight -->
+      <ellipse cx="256" cy="308" rx="68" ry="74" fill="#FFFFFF" opacity="0.55"/>
+
+      <!-- Head / Muzzle puff -->
+      <ellipse cx="256" cy="196" rx="54" ry="38" fill="url(#muzzleGrad)"/>
+
+      <!-- Left eye -->
+      <circle cx="218" cy="154" r="14" fill="#0F172A"/>
+      <circle cx="213" cy="149" r="4.5" fill="#FFFFFF"/>
+
+      <!-- Right eye -->
+      <circle cx="294" cy="154" r="14" fill="#0F172A"/>
+      <circle cx="289" cy="149" r="4.5" fill="#FFFFFF"/>
+
+      <!-- Cute rounded nose -->
+      <path d="M 241 182 C 241 174, 271 174, 271 182 C 271 190, 262 197, 256 197 C 250 197, 241 190, 241 182 Z"
+            fill="#0F172A"/>
+      <ellipse cx="251" cy="180" rx="4.5" ry="2.5" fill="#475569"/>
+
+      <!-- Gentle mouth curve -->
+      <path d="M 256 197 L 256 205 M 242 206 C 248 212, 254 209, 256 205 C 258 209, 264 212, 270 206"
+            fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Minimalist whiskers -->
+      <g stroke="#64748B" stroke-width="3.2" stroke-linecap="round" opacity="0.72">
+        <line x1="210" y1="190" x2="180" y2="185"/>
+        <line x1="208" y1="200" x2="178" y2="202"/>
+        <line x1="302" y1="190" x2="332" y2="185"/>
+        <line x1="304" y1="200" x2="334" y2="202"/>
+      </g>
+    </g>
+
+    <!-- Front ocean wave overlapping seal base -->
+    <path d="M 28 388 C 122 418, 206 352, 304 388 C 378 414, 434 378, 484 392 L 484 480 L 28 480 Z"
+          fill="url(#waveGrad2)"/>
+
+    <!-- Download emblem pill centered at lower chest -->
+    <g filter="url(#softShadow)">
+      <circle cx="256" cy="368" r="76" fill="#0A192F" opacity="0.92"/>
+      <circle cx="256" cy="368" r="68" fill="url(#badgeGrad)"/>
+
+      <!-- Crisp downward download arrow + tray -->
+      <path d="M 256 326 L 256 382"
+            fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>
+      <path d="M 228 360 L 256 388 L 284 360"
+            fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 224 405 L 288 405"
+            fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/>
+    </g>
+
+    <!-- Subtle top inner border highlight -->
+    <rect x="29.5" y="25.5" width="453" height="453" rx="106.5" ry="106.5"
+          fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="3"/>
+  </g>
+</svg>

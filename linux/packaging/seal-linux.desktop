@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Seal Linux
+GenericName=Video & Audio Downloader
+Comment=Native GTK 4 GUI for yt-dlp on Linux
+Exec=/usr/bin/seal-linux %U
+Icon=seal-linux
+Terminal=false
+Categories=AudioVideo;Video;GTK;
+StartupNotify=true
+StartupWMClass=io.github.iamggd.SealLinux
+Keywords=yt-dlp;youtube;video;audio;downloader;seal;
