@@ -1,169 +1,175 @@
 <div align="center">
 
-<img width="" src="fastlane/metadata/android/en-US/images/icon.png"  width=160 height=160  align="center">
+<img src="linux/assets/seal-linux.png" width="144" height="144" alt="Seal Linux Logo" />
 
-# Seal
+# Seal Linux
 
-### Video/Audio Downloader for Android
+### Native GTK 4 Video & Audio Downloader for Linux
 
-
-English
-&nbsp;&nbsp;| &nbsp;&nbsp;
-<a href="https://github.com/JunkFood02/Seal/blob/main/translations/README-zh_Hans.md">简体中文</a>
-&nbsp;&nbsp;| &nbsp;&nbsp;
-<a href="https://github.com/JunkFood02/Seal/blob/main/translations/README-zh_Hant.md">繁體中文</a>
-&nbsp;&nbsp;| &nbsp;&nbsp;
-<a href="https://github.com/JunkFood02/Seal/blob/main/translations/README-ar.md">العربية</a>
-&nbsp;&nbsp;| &nbsp;&nbsp;
-<a href="https://github.com/JunkFood02/Seal/blob/main/translations/README-pt.md">Portuguese</a>
-&nbsp;&nbsp;| &nbsp;&nbsp;
-<a href="https://github.com/JunkFood02/Seal/blob/main/translations/README-ua.md">Українська</a>
-&nbsp;&nbsp;| &nbsp;&nbsp;
-<a href="https://github.com/JunkFood02/Seal/blob/main/translations/README-th.md">ภาษาไทย</a>
-&nbsp;&nbsp;| &nbsp;&nbsp;
-<a href="https://github.com/JunkFood02/Seal/blob/main/translations/README-fa.md">فارسی</a>
-&nbsp;&nbsp;| &nbsp;&nbsp;
-<a href="https://github.com/JunkFood02/Seal/blob/main/translations/README-it.md">Italiano</a>
-&nbsp;&nbsp;| &nbsp;&nbsp;
-<a href="https://github.com/JunkFood02/Seal/blob/main/translations/README-az.md">Azərbaycanca</a>
-&nbsp;&nbsp;| &nbsp;&nbsp;
-<a href="https://github.com/JunkFood02/Seal/blob/main/translations/README-ru.md">Русский</a>
-&nbsp;&nbsp;| &nbsp;&nbsp;
-<a href="https://github.com/JunkFood02/Seal/blob/main/translations/README-sr.md">Српски</a>
-&nbsp;&nbsp;| &nbsp;&nbsp;
-<a href="https://github.com/JunkFood02/Seal/blob/main/translations/README-ja.md">日本語</a>
-&nbsp;&nbsp;| &nbsp;&nbsp;
-<a href="https://github.com/JunkFood02/Seal/blob/main/translations/README-id.md">Indonesia</a>
-&nbsp;&nbsp;| &nbsp;&nbsp;
-<a href="https://github.com/JunkFood02/Seal/blob/main/translations/README-hi.md">हिंदी</a>
-&nbsp;&nbsp;| &nbsp;&nbsp;
-<a href="https://github.com/JunkFood02/Seal/blob/main/translations/README-bn.md">বাংলা</a>
-
-
-
-[![F-Droid](https://img.shields.io/f-droid/v/com.junkfood.seal?color=b4eb12&label=F-Droid&logo=fdroid&logoColor=1f78d2)](https://f-droid.org/en/packages/com.junkfood.seal)
-[![GitHub release (latest by date)](https://img.shields.io/github/v/release/JunkFood02/Seal?color=black&label=Stable&logo=github)](https://github.com/JunkFood02/Seal/releases/latest/)
-[![GitHub release (latest by date including pre-releases)](https://img.shields.io/github/v/release/JunkFood02/Seal?include_prereleases&label=Preview&logo=Github)](https://github.com/JunkFood02/Seal/releases/)
-[![Keep a Changelog](https://img.shields.io/badge/Changelog-lightgray?style=flat&color=gray&logo=keep-a-changelog)](https://github.com/JunkFood02/Seal/blob/main/CHANGELOG.md)
-[![GitHub all releases](https://img.shields.io/github/downloads/JunkFood02/Seal/total?label=Downloads&logo=github)](https://github.com/JunkFood02/Seal/releases/)
-[![GitHub Repo stars](https://img.shields.io/github/stars/JunkFood02/Seal?style=flat&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHN2ZyBoZWlnaHQ9IjI0IiB2aWV3Qm94PSIwIC05NjAgOTYwIDk2MCIgd2lkdGg9IjI0IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogIDxwYXRoIGQ9Im0zNTQtMjQ3IDEyNi03NiAxMjYgNzctMzMtMTQ0IDExMS05Ni0xNDYtMTMtNTgtMTM2LTU4IDEzNS0xNDYgMTMgMTExIDk3LTMzIDE0M1pNMjMzLTgwbDY1LTI4MUw4MC01NTBsMjg4LTI1IDExMi0yNjUgMTEyIDI2NSAyODggMjUtMjE4IDE4OSA2NSAyODEtMjQ3LTE0OUwyMzMtODBabTI0Ny0zNTBaIiBzdHlsZT0iZmlsbDogcmdiKDI0NSwgMjI3LCA2Nik7Ii8%2BCjwvc3ZnPg%3D%3D&color=%23f8e444)](https://github.com/JunkFood02/Seal/stargazers)
-[![Supported-Sites](https://img.shields.io/badge/Sites-9cf?style=flat&logo=data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHN2ZyBoZWlnaHQ9IjI0cHgiIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0cHgiIGZpbGw9IiNGRkZGRkYiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHBhdGggZD0iTTAgMGgyNHYyNEgwVjB6IiBmaWxsPSJub25lIi8+CiAgPHBhdGggZD0iTTExLjk5IDJDNi40NyAyIDIgNi40OCAyIDEyczQuNDcgMTAgOS45OSAxMEMxNy41MiAyMiAyMiAxNy41MiAyMiAxMlMxNy41MiAyIDExLjk5IDJ6bTYuOTMgNmgtMi45NWMtLjMyLTEuMjUtLjc4LTIuNDUtMS4zOC0zLjU2IDEuODQuNjMgMy4zNyAxLjkxIDQuMzMgMy41NnpNMTIgNC4wNGMuODMgMS4yIDEuNDggMi41MyAxLjkxIDMuOTZoLTMuODJjLjQzLTEuNDMgMS4wOC0yLjc2IDEuOTEtMy45NnpNNC4yNiAxNEM0LjEgMTMuMzYgNCAxMi42OSA0IDEycy4xLTEuMzYuMjYtMmgzLjM4Yy0uMDguNjYtLjE0IDEuMzItLjE0IDJzLjA2IDEuMzQuMTQgMkg0LjI2em0uODIgMmgyLjk1Yy4zMiAxLjI1Ljc4IDIuNDUgMS4zOCAzLjU2LTEuODQtLjYzLTMuMzctMS45LTQuMzMtMy41NnptMi45NS04SDUuMDhjLjk2LTEuNjYgMi40OS0yLjkzIDQuMzMtMy41NkM4LjgxIDUuNTUgOC4zNSA2Ljc1IDguMDMgOHpNMTIgMTkuOTZjLS44My0xLjItMS40OC0yLjUzLTEuOTEtMy45NmgzLjgyYy0uNDMgMS40My0xLjA4IDIuNzYtMS45MSAzLjk2ek0xNC4zNCAxNEg5LjY2Yy0uMDktLjY2LS4xNi0xLjMyLS4xNi0ycy4wNy0xLjM1LjE2LTJoNC42OGMuMDkuNjUuMTYgMS4zMi4xNiAycy0uMDcgMS4zNC0uMTYgMnptLjI1IDUuNTZjLjYtMS4xMSAxLjA2LTIuMzEgMS4zOC0zLjU2aDIuOTVjLS45NiAxLjY1LTIuNDkgMi45My00LjMzIDMuNTZ6TTE2LjM2IDE0Yy4wOC0uNjYuMTQtMS4zMi4xNC0ycy0uMDYtMS4zNC0uMTQtMmgzLjM4Yy4xNi42NC4yNiAxLjMxLjI2IDJzLS4xIDEuMzYtLjI2IDJoLTMuMzh6IiBzdHlsZT0iZmlsbDogcmdiKDE2MiwgMTk4LCAyMzQpOyIvPgo8L3N2Zz4=&label=Supported)](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md)
-[![Telegram Channel](https://img.shields.io/badge/Telegram-Seal-blue?style=flat&logo=telegram)](https://t.me/seal_app)
-[![Matrix](https://img.shields.io/matrix/seal-space%3Amatrix.org?server_fqdn=matrix.org&style=flat&logo=element&label=Matrix&color=%230DBD8B)
-](https://matrix.to/#/#seal-space:matrix.org)
-
+[![Build .deb](https://img.shields.io/github/actions/workflow/status/iamggd/Seal-linux/linux-deb.yml?branch=main&label=Build%20.deb&logo=githubactions)](https://github.com/iamggd/Seal-linux/actions/workflows/linux-deb.yml)
+[![GitHub Release](https://img.shields.io/github/v/release/iamggd/Seal-linux?include_prereleases&label=Release&logo=github)](https://github.com/iamggd/Seal-linux/releases)
+[![Platform](https://img.shields.io/badge/Platform-Linux%20Mint%20%7C%20Ubuntu%20%7C%20Debian-26a269?logo=linuxmint&logoColor=white)](https://github.com/iamggd/Seal-linux)
+[![GTK 4](https://img.shields.io/badge/UI-GTK%204%20%2B%20Python%203-3584e4?logo=gtk&logoColor=white)](https://gtk.org/)
+[![Supported Sites](https://img.shields.io/badge/Powered%20by-yt--dlp-ff0000?logo=youtube&logoColor=white)](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 
 </div>
 
+---
 
-## 📱 Screenshots
+**Seal Linux** is a fast, native **GTK 4** desktop downloader for Linux Mint, Ubuntu, and Debian powered by [`yt-dlp`](https://github.com/yt-dlp/yt-dlp). Inspired by [Seal for Android](https://github.com/JunkFood02/Seal), it is built natively for Linux desktops with zero pip dependencies and packaged as an installable `.deb`.
 
-<div align="center">
-<div>
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.jpg" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.jpg" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.jpg" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.jpg" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.jpg" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6.jpg" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/7.jpg" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/8.jpg" width="30%" />
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/9.jpg" width="30%" />
-</div>
-</div>
+---
 
-<br>
+## ✨ Features
 
-## 📖 Features
+- **Pre-download Metadata & Playlist Preview:** Fetch video thumbnail, title, channel, duration, and available resolutions (`Ctrl+I`), or pick specific items from a playlist before queueing.
+- **10 Market-Trending UI Themes + Native GTK:** Switch themes live from the header bar without restarting.
+- **Concurrent Downloads:** Run `1–3` downloads in parallel with per-job progress bars, speed/ETA telemetry, live logs, and individual job cancellation.
+- **Built-in 1-Click `yt-dlp` Updater:** Downloads the latest official `yt-dlp_linux` release directly into `~/.local/share/seal-linux/bin/yt-dlp` so outdated distro packages (like Ubuntu/Mint `2024.04.09`) never break YouTube or Instagram.
+- **Browser Cookie Import:** Select `Firefox`, `Google Chrome`, `Chromium`, `Brave`, or `Microsoft Edge` for login-protected or rate-limited sites (e.g. Instagram).
+- **Power Options:**
+  - Clip trimming (`--download-sections`, e.g. `00:30-01:45`)
+  - SponsorBlock segment removal (`Skip Sponsors` / `Skip All Segments`)
+  - Filename template presets (`Title`, `Channel - Title`, `Date - Title`, `Playlist Index - Title`, or custom)
+  - Download archive duplicate skipping (`--download-archive`)
+  - Subtitles, metadata & cover-art thumbnail embedding, and `aria2c` acceleration
+- **Native Desktop Integration:**
+  - Drag & drop URLs or `.txt` link lists anywhere onto the window
+  - Single-instance CLI forwarding (`seal-linux "https://..."` adds to the active window)
+  - Desktop notifications (`Gio.Notification`), persistent download history, AppStream metadata, and man page (`man seal-linux`)
 
-- Download videos and audio files from video platforms supported by [yt-dlp](https://github.com/yt-dlp/yt-dlp) (formerly youtube-dl).
+---
 
-- Embed metadata and video thumbnail into extracted audio files supported by [mutagen](https://github.com/quodlibet/mutagen).
+## 🎨 Built-in Themes
 
-- Download all videos in the playlist with one click.
+| Theme | Style | Theme | Style |
+| :--- | :--- | :--- | :--- |
+| **System Native** | Follows Mint-Y / GTK | **Nord** | Arctic frost dark |
+| **Catppuccin Mocha** | Warm pastel dark | **Gruvbox Dark** | Retro earthy dark |
+| **Catppuccin Latte** | Warm pastel light | **Rosé Pine** | Muted editorial dark |
+| **Tokyo Night** | Deep indigo dark | **One Dark Pro** | Classic editor dark |
+| **Dracula** | Purple/pink dark | **Solarized Light** | Crisp cream light |
+| **Material Ocean** | Deep teal-cyan dark | | |
 
-- Use embedded [aria2c](https://github.com/aria2/aria2) as external downloader for all your downloads.
+---
 
-- Embed subtitles into the downloaded videos.
+## ⬇️ Installation (All Linux Distros)
 
-- Execute custom yt-dlp commands with templates.
+### One-Line Terminal Install (All Distros — No Release Needed)
+Works on **Linux Mint, Ubuntu, Debian, Fedora, Arch, Manjaro, and openSUSE** directly from `main`:
+```bash
+curl -fsSL https://raw.githubusercontent.com/iamggd/Seal-linux/main/install.sh | bash
+```
+*(Or user-local without `sudo` for app files: `curl -fsSL https://raw.githubusercontent.com/iamggd/Seal-linux/main/install.sh | bash -s -- --user`)*
 
-- Manage in-app downloads and custom command templates.
+**Uninstall:**
+```bash
+curl -fsSL https://raw.githubusercontent.com/iamggd/Seal-linux/main/linux/packaging/uninstall.sh | sudo bash
+```
 
-- Easy to use and user-friendly.
+---
 
-- [Material Design 3](https://m3.material.io/) style UI, with dynamic color theme.
+### Debian / Ubuntu / Linux Mint (`.deb`)
+1. Download `seal-linux_*_all.deb` from [GitHub Releases](https://github.com/iamggd/Seal-linux/releases) (or [Actions](https://github.com/iamggd/Seal-linux/actions/workflows/linux-deb.yml)).
+2. Install via `apt` so dependencies are resolved automatically:
+   ```bash
+   sudo apt install ./seal-linux_1.1.0_all.deb
+   ```
 
-- MAD: UI and logic written with pure Kotlin. Single activity, no fragments, only composable destinations.
+### Fedora / RHEL / openSUSE (`.rpm`)
+1. Install runtime dependencies:
+   ```bash
+   # Fedora / RHEL
+   sudo dnf install python3 python3-gobject gtk4 yt-dlp ffmpeg
+   # openSUSE
+   sudo zypper install python3 python3-gobject gtk4 yt-dlp ffmpeg
+   ```
+2. Install the `.rpm` from [GitHub Releases](https://github.com/iamggd/Seal-linux/releases):
+   ```bash
+   sudo dnf install ./seal-linux-1.1.0-1.noarch.rpm
+   ```
 
+### Arch Linux / Manjaro / EndeavourOS (`PKGBUILD`)
+```bash
+git clone https://github.com/iamggd/Seal-linux.git
+cd Seal-linux/linux/packaging
+makepkg -si
+```
 
+### Any Linux Distro (Universal Installer)
+Install dependencies (`python3`, `PyGObject`, `gtk4`, `yt-dlp`, `ffmpeg`), then run:
+```bash
+git clone https://github.com/iamggd/Seal-linux.git
+cd Seal-linux
+# User-local install (~/.local, no sudo needed):
+bash linux/packaging/install.sh --user
+# Or system-wide (/usr/local):
+sudo bash linux/packaging/install.sh --system
+```
 
-## ⬇️ Download
+### Flatpak (Experimental Manifest)
+```bash
+flatpak-builder --user --install --force-clean build-flatpak linux/packaging/io.github.iamggd.SealLinux.yml
+```
 
-For most devices, it is recommended to install the **arm64-v8a** version of the apks
+> **Tip:** On first launch, if your header badge shows an old `yt-dlp` version (such as `2024.04.09`), click **Update yt-dlp** in the top bar once. Also install `ffmpeg` for merging 1080p/4K streams, audio extraction, and clip trimming.
 
-- Download the latest stable version from [GitHub releases](https://github.com/JunkFood02/Seal/releases/latest)
-  - Install the [pre-release](https://github.com/JunkFood02/Seal/releases/) versions to help us test out new features & changes
+---
 
-- Stable releases are also available on [F-Droid](https://f-droid.org/packages/com.junkfood.seal/)
+## 🛠️ Build `.deb` from Source
 
-<!-- [<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png"
-     alt="Get it on F-Droid"
-     height="70">](https://f-droid.org/packages/com.junkfood.seal/) -->
+### Prerequisites
+```bash
+sudo apt install python3 python3-gi gir1.2-gtk-4.0 yt-dlp ffmpeg desktop-file-utils
+```
 
-## 💬 Contact
+### Build & Install
+```bash
+git clone https://github.com/iamggd/Seal-linux.git
+cd Seal-linux
+bash linux/packaging/build-deb.sh
+sudo apt install ./dist/seal-linux_1.1.0_all.deb
+```
 
-Join our [Telegram Channel](https://t.me/seal_app) or [Matrix Space](https://matrix.to/#/#seal-space:matrix.org) for discussion, announcements, and releases!
+### Run from Source & Run Tests
+```bash
+# Launch directly without installing
+PYTHONPATH=linux python3 -m seal_linux
 
-## 💖 Sponsors
+# Run unit tests
+PYTHONPATH=linux python3 -m unittest discover -s linux/tests -v
+```
 
-<p><!-- sponsors --><a href="https://github.com/Opposum102"><img src="https:&#x2F;&#x2F;github.com&#x2F;Opposum102.png" width="60px" alt="User avatar: " /></a><a href="https://github.com/fmerenda"><img src="https:&#x2F;&#x2F;github.com&#x2F;fmerenda.png" width="60px" alt="User avatar: " /></a><!-- sponsors --></p>
+---
 
+## ⌨️ Keyboard Shortcuts
 
-Seal will be always free and open source for everyone. If you like it, please consider [sponsoring me](https://github.com/sponsors/JunkFood02)!
+| Shortcut | Action |
+| :--- | :--- |
+| `Ctrl + Enter` | Start / Queue Download |
+| `Ctrl + Shift + V` | Paste URL & Queue Immediately |
+| `Ctrl + I` | Fetch Video / Playlist Preview |
+| `Ctrl + H` | Open Download History |
+| `Ctrl + L` | Open Live `yt-dlp` Logs |
+| `Ctrl + Q` | Quit Seal Linux |
 
-## 🤝 Contributing
+---
 
-Contributions are welcome!
+## 📁 Repository Layout
 
-You can help translate Seal on [Hosted Weblate](https://hosted.weblate.org/projects/seal/).
-	
-[![Translate status](https://hosted.weblate.org/widgets/seal/-/strings/multi-auto.svg)](https://hosted.weblate.org/engage/seal/)
-	
->[!Note]
->
->For submitting bug reports, feature requests, questions, or any other ideas to improve, please read [CONTRIBUTING.md](https://github.com/JunkFood02/Seal/blob/main/CONTRIBUTING.md) for instructions and guidelines first.
+- [`linux/`](linux/README.md) — Native GTK 4 Linux application, 10 trending themes, vector logo assets, unit tests, AppStream metadata, man page, and `.deb` packaging script.
+- [`.github/workflows/linux-deb.yml`](.github/workflows/linux-deb.yml) — CI pipeline that tests, validates `.desktop`/AppStream metadata, builds the `.deb`, and publishes releases on `v*` tags.
+- `app/` — Upstream Android source preserved from the forked repository.
 
-## ⭐️ Star History
+---
 
-[![Star History Chart](https://api.star-history.com/svg?repos=JunkFood02/Seal&type=Timeline)](https://star-history.com/#JunkFood02/Seal&Timeline)
+## 🧱 Credits & License
 
-
-## 🧱 Credits
-
-Seal is a simple GUI of [yt-dlp](https://github.com/yt-dlp/yt-dlp), based on [youtubedl-android](https://github.com/yausername/youtubedl-android)
-
-Some of the UI designs and codes are borrowed from [Read You](https://github.com/Ashinch/ReadYou) and [Music You](https://github.com/Kyant0/MusicYou)
-
-[dvd](https://github.com/yausername/dvd)
-
-[Material color utilities](https://github.com/material-foundation/material-color-utilities)
-
-[Monet](https://github.com/Kyant0/Monet)
-
-## 📃 License
-
-[![GitHub](https://img.shields.io/github/license/JunkFood02/Seal?style=for-the-badge)](https://github.com/JunkFood02/Seal/blob/main/LICENSE)
-
->[!Warning]
->
->Except for the source code licensed under the GPLv3 license,
->all other parties are prohibited from using Seal's name as a downloader app,
->and the same is true for Seal's derivatives.
->Derivatives include but are not limited to forks and unofficial builds.
+- Powered by [yt-dlp](https://github.com/yt-dlp/yt-dlp), [FFmpeg](https://ffmpeg.org/), and [aria2](https://aria2.github.io/).
+- Inspired by [JunkFood02/Seal](https://github.com/JunkFood02/Seal) (Android).
+- Licensed under the **GNU General Public License v3.0** — see [LICENSE](LICENSE).
 
 <div align="right">
-<table><td>
-<a href="#start-of-content">👆 Scroll to top</a>
-</td></table>
+  <a href="#seal-linux">👆 Back to top</a>
 </div>

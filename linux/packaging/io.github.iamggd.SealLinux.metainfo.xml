@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.iamggd.SealLinux</id>
+  <name>Seal Linux</name>
+  <summary>Native GTK 4 video and audio downloader powered by yt-dlp</summary>
+  <metadata_license>FSFAP</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <description>
+    <p>
+      Seal Linux is a fast, native GTK 4 desktop frontend for yt-dlp designed
+      for Linux Mint and Ubuntu desktops.
+    </p>
+    <ul>
+      <li>Pre-download video and playlist metadata preview with selective item queueing</li>
+      <li>10 trending built-in UI themes (Catppuccin, Tokyo Night, Dracula, Nord, Gruvbox, and more)</li>
+      <li>Concurrent downloads (1–3 workers), clip trimming, SponsorBlock, and subtitle embedding</li>
+      <li>Built-in 1-click yt-dlp updater, browser cookie import, desktop notifications, and history</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">seal-linux.desktop</launchable>
+  <url type="homepage">https://github.com/iamggd/Seal-linux</url>
+  <url type="bugtracker">https://github.com/iamggd/Seal-linux/issues</url>
+  <developer id="io.github.iamggd">
+    <name>iamggd</name>
+  </developer>
+  <provides>
+    <binary>seal-linux</binary>
+  </provides>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Video</category>
+    <category>Network</category>
+  </categories>
+  <releases>
+    <release version="1.1.0" date="2026-12-08">
+      <description>
+        <p>Added 10 trending UI themes, metadata &amp; playlist preview, concurrent downloads, clip trimming, SponsorBlock, download archive, desktop notifications, drag-and-drop, and AppStream metadata.</p>
+      </description>
+    </release>
+  </releases>
+  <content_rating type="oars-1.1"/>
+</component>

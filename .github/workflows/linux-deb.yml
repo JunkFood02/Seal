@@ -1,0 +1,105 @@
+name: Build Seal Linux Packages (.deb, .rpm, portable)
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install build & validation tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y desktop-file-utils appstream lintian rpm python3-gi gir1.2-gtk-4.0
+
+      - name: Run unit tests
+        run: |
+          PYTHONPATH="${GITHUB_WORKSPACE}/linux" /usr/bin/python3 -m unittest discover -s "${GITHUB_WORKSPACE}/linux/tests" -v
+
+      - name: Validate desktop entry and AppStream metadata
+        run: |
+          desktop-file-validate linux/packaging/seal-linux.desktop
+          appstreamcli validate --no-net linux/packaging/io.github.iamggd.SealLinux.metainfo.xml
+
+      - name: Resolve package version
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            version="${GITHUB_REF_NAME#v}"
+          else
+            version="$(sed -n 's/.*<release version="\([^"]*\)".*/\1/p' linux/packaging/io.github.iamggd.SealLinux.metainfo.xml | head -n 1)"
+          fi
+          if [[ ! "$version" =~ ^[0-9]+([.][0-9A-Za-z]+)*([+~_-][0-9A-Za-z.+~_-]+)?$ ]]; then
+            echo "Invalid package version: $version" >&2
+            exit 1
+          fi
+          echo "PACKAGE_VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Build .deb package
+        run: |
+          chmod +x linux/packaging/build-deb.sh
+          bash linux/packaging/build-deb.sh
+
+      - name: Build .rpm package
+        run: |
+          chmod +x linux/packaging/build-rpm.sh
+          bash linux/packaging/build-rpm.sh
+
+      - name: Build portable universal .tar.gz
+        run: |
+          mkdir -p dist
+          chmod +x linux/packaging/install.sh linux/packaging/uninstall.sh
+          tar -czf dist/seal-linux-portable.tar.gz linux/ LICENSE
+
+      - name: Run lintian checks on .deb
+        run: |
+          deb_packages=(dist/seal-linux_*.deb)
+          if (( ${#deb_packages[@]} != 1 )); then
+            echo "Expected exactly one .deb package, found ${#deb_packages[@]}" >&2
+            exit 1
+          fi
+          lintian --info --fail-on error,warning "${deb_packages[0]}"
+
+      - name: Upload package artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: seal-linux-packages
+          path: |
+            dist/seal-linux_*.deb
+            dist/seal-linux-*.noarch.rpm
+            dist/seal-linux-portable.tar.gz
+
+  publish-release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build-and-test
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Download package artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: seal-linux-packages
+          path: dist
+
+      - name: Publish GitHub Release on tag push
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/seal-linux_*.deb
+            dist/seal-linux-*.noarch.rpm
+            dist/seal-linux-portable.tar.gz
+          generate_release_notes: true

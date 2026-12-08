@@ -1,0 +1,37 @@
+app-id: io.github.iamggd.SealLinux
+runtime: org.gnome.Platform
+runtime-version: "46"
+sdk: org.gnome.Sdk
+command: seal-linux
+finish-args:
+  - --share=network
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --filesystem=xdg-download
+  - --filesystem=xdg-videos
+  - --filesystem=xdg-music
+  - --talk-name=org.freedesktop.Notifications
+modules:
+  - name: seal-linux
+    buildsystem: simple
+    build-commands:
+      - install -d /app/lib/seal-linux
+      - cp -a linux/seal_linux /app/lib/seal-linux/
+      - |
+        cat > /app/bin/seal-linux <<'EOF'
+        #!/usr/bin/env python3
+        import sys
+        sys.path.insert(0, "/app/lib/seal-linux")
+        from seal_linux.app import main
+        raise SystemExit(main(sys.argv))
+        EOF
+      - chmod 0755 /app/bin/seal-linux
+      - install -Dm0644 linux/packaging/seal-linux.desktop /app/share/applications/io.github.iamggd.SealLinux.desktop
+      - sed -i 's|^Exec=.*|Exec=seal-linux %U|; s|^Icon=.*|Icon=io.github.iamggd.SealLinux|' /app/share/applications/io.github.iamggd.SealLinux.desktop
+      - install -Dm0644 linux/packaging/io.github.iamggd.SealLinux.metainfo.xml /app/share/metainfo/io.github.iamggd.SealLinux.metainfo.xml
+      - install -Dm0644 linux/assets/seal-linux.png /app/share/icons/hicolor/512x512/apps/io.github.iamggd.SealLinux.png
+      - install -Dm0644 linux/assets/seal-linux.svg /app/share/icons/hicolor/scalable/apps/io.github.iamggd.SealLinux.svg
+    sources:
+      - type: dir
+        path: ../..
