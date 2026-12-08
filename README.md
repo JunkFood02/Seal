@@ -56,6 +56,20 @@
 
 ## ⬇️ Installation (All Linux Distros)
 
+### One-Line Terminal Install (All Distros — No Release Needed)
+Works on **Linux Mint, Ubuntu, Debian, Fedora, Arch, Manjaro, and openSUSE** directly from `main`:
+```bash
+curl -fsSL https://raw.githubusercontent.com/iamggd/Seal-linux/main/install.sh | bash
+```
+*(Or user-local without `sudo` for app files: `curl -fsSL https://raw.githubusercontent.com/iamggd/Seal-linux/main/install.sh | bash -s -- --user`)*
+
+**Uninstall:**
+```bash
+curl -fsSL https://raw.githubusercontent.com/iamggd/Seal-linux/main/linux/packaging/uninstall.sh | sudo bash
+```
+
+---
+
 ### Debian / Ubuntu / Linux Mint (`.deb`)
 1. Download `seal-linux_*_all.deb` from [GitHub Releases](https://github.com/iamggd/Seal-linux/releases) (or [Actions](https://github.com/iamggd/Seal-linux/actions/workflows/linux-deb.yml)).
 2. Install via `apt` so dependencies are resolved automatically:
