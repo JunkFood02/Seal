@@ -4,15 +4,39 @@
 
 # Seal
 
-
-
 ### 一个简单的 Android 视频/音频下载器，使用 Jetpack Compose 进行开发
 
-<p align="center">
-<a href="https://github.com/JunkFood02/Seal/blob/main/README.md">English</a>
-&nbsp;&nbsp;|&nbsp;&nbsp;
+<a href="/translations/README.md">English</a>
+&nbsp;&nbsp;| &nbsp;&nbsp;
 简体中文
-</p>
+&nbsp;&nbsp;| &nbsp;&nbsp;
+<a href="/translations/README-zh_Hant.md">繁體中文</a>
+&nbsp;&nbsp;| &nbsp;&nbsp;
+<a href="/translations/README-ar.md">العربية</a>
+&nbsp;&nbsp;| &nbsp;&nbsp;
+<a href="/translations/README-pt.md">Portuguese</a>
+&nbsp;&nbsp;| &nbsp;&nbsp;
+<a href="/translations/README-ua.md">Українська</a>
+&nbsp;&nbsp;| &nbsp;&nbsp;
+<a href="/translations/README-th.md">ภาษาไทย</a>
+&nbsp;&nbsp;| &nbsp;&nbsp;
+<a href="/translations/README-fa.md">فارسی</a>
+&nbsp;&nbsp;| &nbsp;&nbsp;
+<a href="/translations/README-it.md">Italiano</a>
+&nbsp;&nbsp;| &nbsp;&nbsp;
+<a href="/translations/README-az.md">Azərbaycanca</a>
+&nbsp;&nbsp;| &nbsp;&nbsp;
+<a href="/translations/README-ru.md">Русский</a>
+&nbsp;&nbsp;| &nbsp;&nbsp;
+<a href="/translations/README-sr.md">Српски</a>
+&nbsp;&nbsp;| &nbsp;&nbsp;
+<a href="/translations/README-ja.md">日本語</a>
+&nbsp;&nbsp;| &nbsp;&nbsp;
+<a href="/translations/README-id.md">Indonesia</a>
+&nbsp;&nbsp;| &nbsp;&nbsp;
+<a href="/translations/README-hi.md">हिंदी</a>
+&nbsp;&nbsp;| &nbsp;&nbsp;
+<a href="/translations/README-bn.md">বাংলা</a>
 
 [![F-Droid](https://img.shields.io/f-droid/v/com.junkfood.seal?color=b4eb12&label=F-Droid&logo=fdroid&logoColor=1f78d2)](https://f-droid.org/en/packages/com.junkfood.seal)
 [![GitHub release (latest by date)](https://img.shields.io/github/v/release/JunkFood02/Seal?color=black&label=Stable&logo=github)](https://github.com/JunkFood02/Seal/releases/latest/)
@@ -25,9 +49,10 @@
 [![Matrix Space](https://img.shields.io/badge/Matrix-Seal-Black?style=flat&color=black&logo=matrix)](https://matrix.to/#/#seal-space:matrix.org)
 
 </div>
+
 ## 屏幕截图
 
-<div>
+<div align="center">
 <img src="/fastlane/metadata/android/en-US/images/phoneScreenshots/1.jpg" width="30%" />
 <img src="/fastlane/metadata/android/en-US/images/phoneScreenshots/2.jpg" width="30%" />
 <img src="/fastlane/metadata/android/en-US/images/phoneScreenshots/3.jpg" width="30%" />
@@ -39,6 +64,7 @@
 <img src="/fastlane/metadata/android/en-US/images/phoneScreenshots/9.jpg" width="30%" />
 </div>
 
+<br>
 
 ## 功能特色
 
