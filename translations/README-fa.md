@@ -1,11 +1,8 @@
 <div align="center">
-<p align="center"> 
-	<img src="fastlane/metadata/android/en-US/images/icon.png" width=160 height=160 >
-</p>
-<h1 align="center">
-Seal
-</h1>
-</div>
+
+<img src="/fastlane/metadata/android/en-US/images/icon.png" width=160 height=160 align="center">
+
+# Seal
 
 [![F-Droid](https://img.shields.io/f-droid/v/com.junkfood.seal.svg?logo=F-Droid&color=green&style=flat-square)](https://f-droid.org/en/packages/com.junkfood.seal)
 [![Releases](https://img.shields.io/github/release/JunkFood02/Seal.svg?logo=github&color=171515&label=stable&style=flat-square)](https://github.com/JunkFood02/Seal/releases/latest)
@@ -16,11 +13,39 @@ Seal
 [![Telegram Channel](https://img.shields.io/badge/Telegram-Seal-blue?style=flat-square&logo=telegram)](https://t.me/seal_app)
 [![Matrix Space](https://img.shields.io/badge/Matrix-Seal-Black?style=flat-square&color=black&logo=matrix)](https://matrix.to/#/#seal-space:matrix.org)
 
-<p align="center">
-  <a href="https://github.com/JunkFood02/Seal/blob/main/README.md">English</a>
+<a href="/translations/README.md">English</a>
+&nbsp;&nbsp;| &nbsp;&nbsp;
+<a href="/translations/README-zh_Hans.md">简体中文</a>
+&nbsp;&nbsp;| &nbsp;&nbsp;
+<a href="/translations/README-zh_Hant.md">繁體中文</a>
+&nbsp;&nbsp;| &nbsp;&nbsp;
+<a href="/translations/README-ar.md">العربية</a>
+&nbsp;&nbsp;| &nbsp;&nbsp;
+<a href="/translations/README-pt.md">Portuguese</a>
+&nbsp;&nbsp;| &nbsp;&nbsp;
+<a href="/translations/README-ua.md">Українська</a>
+&nbsp;&nbsp;| &nbsp;&nbsp;
+<a href="/translations/README-th.md">ภาษาไทย</a>
 &nbsp;&nbsp;| &nbsp;&nbsp;
 فارسی
-</p>
+&nbsp;&nbsp;| &nbsp;&nbsp;
+<a href="/translations/README-it.md">Italiano</a>
+&nbsp;&nbsp;| &nbsp;&nbsp;
+<a href="/translations/README-az.md">Azərbaycanca</a>
+&nbsp;&nbsp;| &nbsp;&nbsp;
+<a href="/translations/README-ru.md">Русский</a>
+&nbsp;&nbsp;| &nbsp;&nbsp;
+<a href="/translations/README-sr.md">Српски</a>
+&nbsp;&nbsp;| &nbsp;&nbsp;
+<a href="/translations/README-ja.md">日本語</a>
+&nbsp;&nbsp;| &nbsp;&nbsp;
+<a href="/translations/README-id.md">Indonesia</a>
+&nbsp;&nbsp;| &nbsp;&nbsp;
+<a href="/translations/README-hi.md">हिंदी</a>
+&nbsp;&nbsp;| &nbsp;&nbsp;
+<a href="/translations/README-bn.md">বাংলা</a>
+
+</div>
 
 ## 📱 اسکرین شات ها
 
@@ -84,7 +109,7 @@ Seal
 
 >**نکته**
 
-جهت ارسال هرگونه گزارش مشکل, سوالات, ایده ها و کمک در توسعه برنامه ابتدا دستورالعمل را به آدرس [CONTRIBUTING.md](https://github.com/JunkFood02/Seal/blob/main/CONTRIBUTING.md) مطالعه کنید
+جهت ارسال هرگونه گزارش مشکل, سوالات, ایده ها و کمک در توسعه برنامه ابتدا دستورالعمل را به آدرس [CONTRIBUTING.md](/CONTRIBUTING.md) مطالعه کنید
 
 ## ⭐️تاریخچه امتیاز
 <p align="right">
@@ -109,7 +134,7 @@ Seal
 
 ## 📃 لایسنس
 
-[![GitHub](https://img.shields.io/github/license/JunkFood02/Seal?style=for-the-badge)](https://github.com/JunkFood02/Seal/blob/main/LICENSE)
+[![GitHub](https://img.shields.io/github/license/JunkFood02/Seal?style=for-the-badge)](/LICENSE)
 
 <div align="right">
 <table><td>

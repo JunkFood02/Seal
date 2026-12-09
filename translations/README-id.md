@@ -1,29 +1,54 @@
 <div align="center">
 
-<img width="" src="fastlane/metadata/android/en-US/images/icon.png"  width=160 height=160  align="center">
+<img width="" src="/fastlane/metadata/android/en-US/images/icon.png"  width=160 height=160  align="center">
 
 # Seal
 
 ### Pengunduh Video/Audio untuk Android
 
-
-<a href="https://github.com/JunkFood02/Seal/blob/main/README.md">English</a>
-&nbsp;&nbsp;|&nbsp;&nbsp;
+<a href="/translations/README.md">English</a>
+&nbsp;&nbsp;| &nbsp;&nbsp;
+<a href="/translations/README-zh_Hans.md">简体中文</a>
+&nbsp;&nbsp;| &nbsp;&nbsp;
+<a href="/translations/README-zh_Hant.md">繁體中文</a>
+&nbsp;&nbsp;| &nbsp;&nbsp;
+<a href="/translations/README-ar.md">العربية</a>
+&nbsp;&nbsp;| &nbsp;&nbsp;
+<a href="/translations/README-pt.md">Portuguese</a>
+&nbsp;&nbsp;| &nbsp;&nbsp;
+<a href="/translations/README-ua.md">Українська</a>
+&nbsp;&nbsp;| &nbsp;&nbsp;
+<a href="/translations/README-th.md">ภาษาไทย</a>
+&nbsp;&nbsp;| &nbsp;&nbsp;
+<a href="/translations/README-fa.md">فارسی</a>
+&nbsp;&nbsp;| &nbsp;&nbsp;
+<a href="/translations/README-it.md">Italiano</a>
+&nbsp;&nbsp;| &nbsp;&nbsp;
+<a href="/translations/README-az.md">Azərbaycanca</a>
+&nbsp;&nbsp;| &nbsp;&nbsp;
+<a href="/translations/README-ru.md">Русский</a>
+&nbsp;&nbsp;| &nbsp;&nbsp;
+<a href="/translations/README-sr.md">Српски</a>
+&nbsp;&nbsp;| &nbsp;&nbsp;
+<a href="/translations/README-ja.md">日本語</a>
+&nbsp;&nbsp;| &nbsp;&nbsp;
 Indonesia
+&nbsp;&nbsp;| &nbsp;&nbsp;
+<a href="/translations/README-hi.md">हिंदी</a>
+&nbsp;&nbsp;| &nbsp;&nbsp;
+<a href="/translations/README-bn.md">বাংলা</a>
 
 [![F-Droid](https://img.shields.io/f-droid/v/com.junkfood.seal?color=b4eb12&label=F-Droid&logo=fdroid&logoColor=1f78d2)](https://f-droid.org/en/packages/com.junkfood.seal)
 [![GitHub release (latest by date)](https://img.shields.io/github/v/release/JunkFood02/Seal?color=black&label=Stable&logo=github)](https://github.com/JunkFood02/Seal/releases/latest/)
 [![GitHub release (latest by date including pre-releases)](https://img.shields.io/github/v/release/JunkFood02/Seal?include_prereleases&label=Preview&logo=Github)](https://github.com/JunkFood02/Seal/releases/)
-[![Keep a Changelog](https://img.shields.io/badge/Changelog-lightgray?style=flat&color=gray&logo=keep-a-changelog)](https://github.com/JunkFood02/Seal/blob/main/CHANGELOG.md)
+[![Keep a Changelog](https://img.shields.io/badge/Changelog-lightgray?style=flat&color=gray&logo=keep-a-changelog)](/CHANGELOG.md)
 [![GitHub all releases](https://img.shields.io/github/downloads/JunkFood02/Seal/total?label=Downloads&logo=github)](https://github.com/JunkFood02/Seal/releases/)
 [![GitHub Repo stars](https://img.shields.io/github/stars/JunkFood02/Seal?color=informational&label=Stars)](https://github.com/JunkFood02/Seal/stargazers)
 [![Supported Sites](https://img.shields.io/badge/Supported-Sites-9cf.svg?style=flat)](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md)
 [![Telegram Channel](https://img.shields.io/badge/Telegram-Seal-blue?style=flat&logo=telegram)](https://t.me/seal_app)
 [![Matrix Space](https://img.shields.io/badge/Matrix-Seal-Black?style=flat&color=black&logo=matrix)](https://matrix.to/#/#seal-space:matrix.org)
 
-
 </div>
-
 
 ## 📱 Tangkapan layar
 
@@ -101,7 +126,7 @@ Anda dapat membantu menerjemahkan Seal di [Hosted Weblate](https://hosted.weblat
 	
 >**Catatan**
 >
->Untuk mengirimkan laporan bug, permintaan fitur, pertanyaan, atau ide lain untuk perbaikan, silakan baca [CONTRIBUTING.md](https://github.com/JunkFood02/Seal/blob/main/CONTRIBUTING.md) untuk petunjuk dan panduan terlebih dahulu.
+>Untuk mengirimkan laporan bug, permintaan fitur, pertanyaan, atau ide lain untuk perbaikan, silakan baca [CONTRIBUTING.md](/CONTRIBUTING.md) untuk petunjuk dan panduan terlebih dahulu.
 
 ## ⭐️ Sejarah bintang
 
@@ -122,7 +147,7 @@ Beberapa desain dan kode UI dipinjam dari [Read You](https://github.com/Ashinch/
 
 ## 📃 Lisensi
 
-[![GitHub](https://img.shields.io/github/license/JunkFood02/Seal?style=for-the-badge)](https://github.com/JunkFood02/Seal/blob/main/LICENSE)
+[![GitHub](https://img.shields.io/github/license/JunkFood02/Seal?style=for-the-badge)](/LICENSE)
 
 >**Peringatan**
 >
