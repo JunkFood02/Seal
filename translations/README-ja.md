@@ -116,7 +116,7 @@ Sealの翻訳を [Hosted Weblate](https://hosted.weblate.org/projects/seal/) で
 
 >**備考**
 >
->バグ報告、機能要望、質問、その他改善のためのアイデアを投稿する場合は、まず [CONTRIBUTING.md](https://github.com/JunkFood02/Seal/blob/main/CONTRIBUTING.md) を読んで、手順とガイドラインを確認してください。
+>バグ報告、機能要望、質問、その他改善のためのアイデアを投稿する場合は、まず [CONTRIBUTING.md](/CONTRIBUTING.md) を読んで、手順とガイドラインを確認してください。
 
 ## ⭐️星の推移
 
@@ -138,7 +138,7 @@ UIとソースコードの一部は、[Read You](https://github.com/Ashinch/Read
 
 ## 📃ライセンス
 
-[![GitHub](https://img.shields.io/github/license/JunkFood02/Seal?style=for-the-badge)](https://github.com/JunkFood02/Seal/blob/main/LICENSE)
+[![GitHub](https://img.shields.io/github/license/JunkFood02/Seal?style=for-the-badge)](/LICENSE)
 
 <div align="right">
 <table><td>

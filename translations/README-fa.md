@@ -109,7 +109,7 @@
 
 >**نکته**
 
-جهت ارسال هرگونه گزارش مشکل, سوالات, ایده ها و کمک در توسعه برنامه ابتدا دستورالعمل را به آدرس [CONTRIBUTING.md](https://github.com/JunkFood02/Seal/blob/main/CONTRIBUTING.md) مطالعه کنید
+جهت ارسال هرگونه گزارش مشکل, سوالات, ایده ها و کمک در توسعه برنامه ابتدا دستورالعمل را به آدرس [CONTRIBUTING.md](/CONTRIBUTING.md) مطالعه کنید
 
 ## ⭐️تاریخچه امتیاز
 <p align="right">
@@ -134,7 +134,7 @@
 
 ## 📃 لایسنس
 
-[![GitHub](https://img.shields.io/github/license/JunkFood02/Seal?style=for-the-badge)](https://github.com/JunkFood02/Seal/blob/main/LICENSE)
+[![GitHub](https://img.shields.io/github/license/JunkFood02/Seal?style=for-the-badge)](/LICENSE)
 
 <div align="right">
 <table><td>

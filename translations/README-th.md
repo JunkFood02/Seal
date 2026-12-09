@@ -115,7 +115,7 @@
 
  >**หมายเหตุ**
 
- หากต้องการส่งรายงานข้อบกพร่อง คำขอฟีเจอร์ คำถาม หรือแนวคิดอื่นๆ เพื่อปรับปรุง โปรดอ่านคำแนะนำและหลักเกณฑ์ที่ [CONTRIBUTING.md](https://github.com/JunkFood02/Seal/blob/main/CONTRIBUTING.md)  .
+ หากต้องการส่งรายงานข้อบกพร่อง คำขอฟีเจอร์ คำถาม หรือแนวคิดอื่นๆ เพื่อปรับปรุง โปรดอ่านคำแนะนำและหลักเกณฑ์ที่ [CONTRIBUTING.md](/CONTRIBUTING.md)  .
 
  ## ⭐️ประวัติ Star
 
@@ -135,7 +135,7 @@
 
  ## 📃ใบอนุญาติ
 
-[![GitHub](https://img.shields.io/github/license/JunkFood02/Seal?style=for-the-badge)](https://github.com/JunkFood02/Seal/blob/main/LICENSE)
+[![GitHub](https://img.shields.io/github/license/JunkFood02/Seal?style=for-the-badge)](/LICENSE)
 
 <div align="right">
 <table><td>

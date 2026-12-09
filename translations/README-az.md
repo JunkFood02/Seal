@@ -41,7 +41,7 @@ Azərbaycanca
 [![F-Droid](https://img.shields.io/f-droid/v/com.junkfood.seal?color=b4eb12&label=F-Droid&logo=fdroid&logoColor=1f78d2)](https://f-droid.org/en/packages/com.junkfood.seal)
 [![GitHub buraxılışı (ən son tarixə görə)](https://img.shields.io/github/v/release/JunkFood02/Seal?color=black&label=Stable&logo=github)](https://github.com/JunkFood02/Seal/releases/latest/)
 [![GitHub buraxılışı (ilkin buraxılışlar daxil olmaqla son tarix)](https://img.shields.io/github/v/release/JunkFood02/Seal?include_prereleases&label=Preview&logo=Github)](https://github.com/JunkFood02/Seal/releases/)
-[![Dəyişikliklər jurnalın saxla](https://img.shields.io/badge/Changelog-lightgray?style=flat&color=gray&logo=keep-a-changelog)](https://github.com/JunkFood02/Seal/blob/main/CHANGELOG.md)
+[![Dəyişikliklər jurnalın saxla](https://img.shields.io/badge/Changelog-lightgray?style=flat&color=gray&logo=keep-a-changelog)](/CHANGELOG.md)
 [![GitHub bütün buraxılışlar](https://img.shields.io/github/downloads/JunkFood02/Seal/total?label=Downloads&logo=github)](https://github.com/JunkFood02/Seal/releases/)
 [![GitHub Depo ulduzları](https://img.shields.io/github/stars/JunkFood02/Seal?color=informational&label=Stars)](https://github.com/JunkFood02/Seal/stargazers)
 [![Dəstəklənən Saytlar](https://img.shields.io/badge/Supported-Sites-9cf.svg?style=flat)](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md)
@@ -126,7 +126,7 @@ Siz [Hosted Weblate](https://hosted.weblate.org/projects/seal/)-də Seal-ı tər
 
 >**Qeyd**
 >
->Səhv hesabatları, xüsusiyyət sorğuları, suallar və ya təkmilləşdirmək üçün hər hansı digər ideyalar təqdim etmək üçün əvvəlcə təlimlər və təlimatlar üçün [CONTRIBUTING.md](https://github.com/JunkFood02/Seal/blob/main/CONTRIBUTING.md) bölməsin oxuyun.
+>Səhv hesabatları, xüsusiyyət sorğuları, suallar və ya təkmilləşdirmək üçün hər hansı digər ideyalar təqdim etmək üçün əvvəlcə təlimlər və təlimatlar üçün [CONTRIBUTING.md](/CONTRIBUTING.md) bölməsin oxuyun.
 
 ## ⭐️ Ulduz Tarixçəsi
 
@@ -147,7 +147,7 @@ Bəzi UI dizaynları və kodları [Read You](https://github.com/Ashinch/ReadYou)
 
 ## 📃 Lisenziya
 
-[![GitHub](https://img.shields.io/github/license/JunkFood02/Seal?style=for-the-badge)](https://github.com/JunkFood02/Seal/blob/main/LICENSE)
+[![GitHub](https://img.shields.io/github/license/JunkFood02/Seal?style=for-the-badge)](/LICENSE)
 
 >**Xəbərdarlıq**
 >
