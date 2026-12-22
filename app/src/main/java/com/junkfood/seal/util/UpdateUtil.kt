@@ -8,19 +8,25 @@ import android.util.Log
 import androidx.core.content.FileProvider
 import com.junkfood.seal.App
 import com.junkfood.seal.App.Companion.context
+import com.junkfood.seal.Downloader
 import com.junkfood.seal.R
 import com.junkfood.seal.util.FileUtil.getFileProvider
+import com.junkfood.seal.util.PreferenceUtil.getBoolean
 import com.junkfood.seal.util.PreferenceUtil.getInt
+import com.junkfood.seal.util.PreferenceUtil.getLong
+import com.junkfood.seal.util.PreferenceUtil.getString
 import com.junkfood.seal.util.PreferenceUtil.updateLong
 import com.yausername.youtubedl_android.YoutubeDL
 import java.io.File
 import java.util.regex.Pattern
+import java.util.zip.ZipInputStream
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.runInterruptible
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -53,8 +59,25 @@ object UpdateUtil {
 
     private val jsonFormat = Json { ignoreUnknownKeys = true }
 
+    suspend fun updateYtDlpIfNeeded() {
+        if (!YT_DLP_AUTO_UPDATE.getBoolean() && YT_DLP_VERSION.getString().isNotEmpty()) return
+
+        if (!PreferenceUtil.isNetworkAvailableForDownload()) return
+
+        val lastUpdateTime = YT_DLP_UPDATE_TIME.getLong()
+        val currentTime = System.currentTimeMillis()
+        if (currentTime < lastUpdateTime + YT_DLP_UPDATE_INTERVAL.getLong()) return
+
+        Downloader.updateState(state = Downloader.State.Updating)
+        try {
+            withContext(Dispatchers.IO) { updateYtDlp() }
+        } finally {
+            Downloader.updateState(state = Downloader.State.Idle)
+        }
+    }
+
     suspend fun updateYtDlp(): YoutubeDL.UpdateStatus? =
-        withContext(Dispatchers.IO) {
+        runInterruptible(Dispatchers.IO) {
             val channel =
                 when (YT_DLP_UPDATE_CHANNEL.getInt()) {
                     YT_DLP_NIGHTLY -> YoutubeDL.UpdateChannel.NIGHTLY
@@ -64,15 +87,51 @@ object UpdateUtil {
             YoutubeDL.getInstance()
                 .updateYoutubeDL(appContext = context, updateChannel = channel)
                 .also {
-                    if (it == YoutubeDL.UpdateStatus.DONE) {
-                        YoutubeDL.getInstance().version(context)?.let {
-                            PreferenceUtil.encodeString(YT_DLP_VERSION, it)
-                        }
+                    YoutubeDL.getInstance().version(context)?.let {
+                        PreferenceUtil.encodeString(YT_DLP_VERSION, it)
                     }
                     val now = System.currentTimeMillis()
                     YT_DLP_UPDATE_TIME.updateLong(now)
                 }
         }
+
+    private val bundledVersionPattern = Regex("""__version__\s*=\s*['"]([^'"]+)['"]""")
+
+    private val zipLocalHeaderSignature = byteArrayOf(0x50, 0x4b, 0x03, 0x04)
+
+    fun getBundledYtDlpVersion(context: Context = App.context): String? =
+        runCatching<String?> {
+                val resId = context.resources.getIdentifier("ytdlp", "raw", context.packageName)
+                if (resId == 0) {
+                    null
+                } else {
+                    context.resources.openRawResource(resId).use { raw ->
+                        val buffered = raw.buffered()
+                        buffered.mark(8192)
+                        val header = ByteArray(4096)
+                        val headerSize = buffered.read(header)
+                        buffered.reset()
+                        if (headerSize < zipLocalHeaderSignature.size) return@runCatching null
+                        val zipStart =
+                            (0..headerSize - zipLocalHeaderSignature.size).firstOrNull { index ->
+                                zipLocalHeaderSignature.indices.all { offset ->
+                                    header[index + offset] == zipLocalHeaderSignature[offset]
+                                }
+                            } ?: return@runCatching null
+                        repeat(zipStart) { buffered.read() }
+
+                        ZipInputStream(buffered).use { zip ->
+                            generateSequence { zip.nextEntry }
+                                .firstOrNull { it.name == "yt_dlp/version.py" }
+                                ?.let {
+                                    val content = zip.readBytes().toString(Charsets.UTF_8)
+                                    bundledVersionPattern.find(content)?.groupValues?.get(1)
+                                }
+                        }
+                    }
+                }
+            }
+            .getOrNull()
 
     private fun getLatestRelease(): Release =
         client.newCall(requestForReleases).execute().body.use {

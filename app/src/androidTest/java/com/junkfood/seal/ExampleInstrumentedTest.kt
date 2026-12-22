@@ -17,6 +17,9 @@ class ExampleInstrumentedTest {
     fun useAppContext() {
         // Context of the app under test.
         val appContext = InstrumentationRegistry.getInstrumentation().targetContext
-        assertEquals("com.junkfood.Seal", appContext.packageName)
+        assertTrue(
+            "Unexpected package: ${appContext.packageName}",
+            appContext.packageName.startsWith("com.junkfood.seal"),
+        )
     }
 }

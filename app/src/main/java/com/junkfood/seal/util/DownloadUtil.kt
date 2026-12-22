@@ -89,6 +89,7 @@ object DownloadUtil {
         downloadPreferences: DownloadPreferences = DownloadPreferences.createFromPreferences(),
     ): Result<YoutubeDLInfo> =
         YoutubeDL.runCatching {
+            App.awaitStartupComplete()
             ToastUtil.makeToastSuspend(context.getString(R.string.fetching_playlist_info))
             val request = YoutubeDLRequest(playlistURL)
             with(request) {
@@ -131,6 +132,7 @@ object DownloadUtil {
         taskKey: String? = null,
     ): Result<VideoInfo> =
         request.runCatching {
+            App.awaitStartupComplete()
             val response: YoutubeDLResponse =
                 YoutubeDL.getInstance().execute(request, taskKey, null)
             jsonFormat.decodeFromString(response.out)
@@ -668,6 +670,8 @@ object DownloadUtil {
         if (videoInfo == null)
             return Result.failure(Throwable(context.getString(R.string.fetch_info_error_msg)))
 
+        App.awaitStartupComplete()
+
         with(downloadPreferences) {
             val url =
                 playlistUrl.ifEmpty {
@@ -907,6 +911,7 @@ object DownloadUtil {
                 }
             }
 
+        App.awaitStartupComplete()
         return runCatching {
             YoutubeDL.getInstance()
                 .execute(request = request, processId = taskId, callback = progressCallback)
@@ -949,6 +954,7 @@ object DownloadUtil {
 
             onProcessStarted()
             withContext(Dispatchers.Main) { onTaskStarted(template, url) }
+            App.awaitStartupComplete()
             runCatching {
                     val response =
                         YoutubeDL.getInstance().execute(request = request, processId = taskId) {

@@ -43,11 +43,17 @@ import com.yausername.aria2c.Aria2c
 import com.yausername.ffmpeg.FFmpeg
 import com.yausername.youtubedl_android.YoutubeDL
 import java.io.File
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
 import org.koin.core.context.startKoin
@@ -86,7 +92,7 @@ class App : Application() {
         clipboard = getSystemService()!!
         connectivityManager = getSystemService()!!
 
-        applicationScope.launch((Dispatchers.IO)) {
+        applicationScope.launch(Dispatchers.IO) {
             try {
                 YoutubeDL.init(this@App)
                 FFmpeg.init(this@App)
@@ -95,8 +101,17 @@ class App : Application() {
                     FileUtil.writeContentToFile(it, getCookiesFile())
                 }
                 UpdateUtil.deleteOutdatedApk()
+                syncYtDlpVersion()
+
+                ytDlpUpdateJob =
+                    applicationScope.launch(Dispatchers.IO) {
+                        runCatching { UpdateUtil.updateYtDlpIfNeeded() }
+                            .onFailure { if (it !is CancellationException) it.printStackTrace() }
+                    }
             } catch (th: Throwable) {
                 withContext(Dispatchers.Main) { startCrashReportActivity(th) }
+            } finally {
+                startupComplete.complete(Unit)
             }
         }
 
@@ -109,6 +124,15 @@ class App : Application() {
         if (Build.VERSION.SDK_INT >= 26) NotificationUtil.createNotificationChannel()
 
         Thread.setDefaultUncaughtExceptionHandler { _, e -> startCrashReportActivity(e) }
+    }
+
+    private fun syncYtDlpVersion() {
+        val version =
+            YoutubeDL.getInstance().version(this)?.takeIf { it.isNotBlank() }
+                ?: UpdateUtil.getBundledYtDlpVersion(this)
+        if (!version.isNullOrBlank() && version != YT_DLP_VERSION.getString()) {
+            YT_DLP_VERSION.updateString(version)
+        }
     }
 
     private fun startCrashReportActivity(th: Throwable) {
@@ -132,6 +156,26 @@ class App : Application() {
         lateinit var packageInfo: PackageInfo
 
         var isServiceRunning = false
+
+        private const val YT_DLP_UPDATE_GRACE_PERIOD_MS = 5_000L
+
+        private val startupComplete = CompletableDeferred<Unit>()
+
+        @Volatile private var ytDlpUpdateJob: Job? = null
+
+        fun awaitStartupComplete() {
+            if (!::applicationScope.isInitialized) return
+            runBlocking {
+                startupComplete.await()
+
+                // Let a fast update finish, but never keep downloads waiting on an
+                // unreachable update server. Cancelling restores the bundled binary.
+                val updateJob = ytDlpUpdateJob ?: return@runBlocking
+                if (!updateJob.isActive) return@runBlocking
+                withTimeoutOrNull(YT_DLP_UPDATE_GRACE_PERIOD_MS) { updateJob.join() }
+                if (updateJob.isActive) updateJob.cancelAndJoin()
+            }
+        }
 
         private val connection =
             object : ServiceConnection {
@@ -215,7 +259,14 @@ class App : Application() {
                 .append("App version: $versionName ($versionCode)\n")
                 .append("Device information: Android $release (API ${Build.VERSION.SDK_INT})\n")
                 .append("Supported ABIs: ${Build.SUPPORTED_ABIS.contentToString()}\n")
-                .append("Yt-dlp version: ${YT_DLP_VERSION.getString()}\n")
+                .append(
+                    "Yt-dlp version: ${
+                        YT_DLP_VERSION.getString()
+                            .ifEmpty { YoutubeDL.getInstance().version(context).orEmpty() }
+                            .ifEmpty { UpdateUtil.getBundledYtDlpVersion(context).orEmpty() }
+                            .ifEmpty { "unknown" }
+                    }\n"
+                )
                 .toString()
         }
 
