@@ -47,6 +47,12 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         }
+
+        if (savedInstanceState == null) {
+            intent?.getSharedURL()?.let { url ->
+                dialogViewModel.postAction(DownloadDialogViewModel.Action.ShowSheet(listOf(url)))
+            }
+        }
     }
 
     override fun onNewIntent(intent: Intent) {

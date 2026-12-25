@@ -6,6 +6,11 @@ on:
   issues:
     types: [opened]
 
+# Explicit least-privilege token permissions for this workflow
+permissions:
+  contents: read
+  issues: write
+
 # Job definitions
 jobs:
   handle-issues:
