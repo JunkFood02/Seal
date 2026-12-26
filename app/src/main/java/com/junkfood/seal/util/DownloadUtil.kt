@@ -500,6 +500,7 @@ object DownloadUtil {
                     HIGH -> "abr~192"
                     MEDIUM -> "abr~128"
                     LOW -> "abr~64"
+                    ULTRA_LOW -> "abr~32"
                     else -> ""
                 }
             return@run connectWithDelimiter(format, quality, delimiter = ",")
