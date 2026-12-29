@@ -15,6 +15,7 @@ object Route {
     const val APPEARANCE = "appearance"
     const val INTERACTION = "interaction"
     const val GENERAL_DOWNLOAD_PREFERENCES = "general_download_preferences"
+    const val ADVANCED_DOWNLOAD_SETTINGS = "advanced_download_settings"
     const val ABOUT = "about"
     const val DOWNLOAD_DIRECTORY = "download_directory"
     const val CREDITS = "credits"

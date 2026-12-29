@@ -1,0 +1,93 @@
+name: Build Simplified Debug APK
+
+on:
+  push:
+    branches: [ "simplified-download-experience" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'gradle'
+
+      - name: Ensure Android SDK 35 is installed
+        run: |
+          SDK_MANAGER="$(command -v sdkmanager || ls "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -n1)"
+          yes | "$SDK_MANAGER" --licenses > /dev/null 2>&1 || true
+          "$SDK_MANAGER" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+
+      - uses: gradle/actions/setup-gradle@v3
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Run unit tests and build universal + ABI split debug APKs
+        run: ./gradlew :app:testGenericDebugUnitTest :app:assembleGenericDebug --console=plain
+
+      - name: Re-sign APKs with v1+v2+v3 schemes and verify
+        run: |
+          BT="$ANDROID_HOME/build-tools/35.0.0"
+          KS="$HOME/.android/debug.keystore"
+          if [ ! -f "$KS" ]; then
+            mkdir -p "$HOME/.android"
+            keytool -genkeypair -v -keystore "$KS" -storepass android -alias androiddebugkey \
+              -keypass android -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+          mkdir -p signed-apks
+          for apk in app/build/outputs/apk/generic/debug/*.apk; do
+            name="$(basename "$apk")"
+            echo "=== Signing $name ==="
+            "$BT/zipalign" -f -p 4 "$apk" "signed-apks/$name"
+            "$BT/apksigner" sign \
+              --ks "$KS" \
+              --ks-key-alias androiddebugkey \
+              --ks-pass pass:android \
+              --key-pass pass:android \
+              --v1-signing-enabled true \
+              --v2-signing-enabled true \
+              --v3-signing-enabled true \
+              "signed-apks/$name"
+            "$BT/apksigner" verify --verbose "signed-apks/$name"
+            "$BT/zipalign" -c 4 "signed-apks/$name"
+          done
+          ls -lh signed-apks/
+
+      - name: Upload Debug APKs artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Seal-simplified-debug-apks
+          path: signed-apks/*.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish pre-release with APKs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v2.0.0-alpha.5-simplified-debug"
+          gh release delete "$TAG" --yes --cleanup-tag || true
+          gh release create "$TAG" signed-apks/*.apk \
+            --target "${{ github.sha }}" \
+            --prerelease \
+            --title "Seal Simplified Download Debug APK (v2.0.0-alpha.5)" \
+            --notes "Built from branch \`simplified-download-experience\` (\`${{ github.sha }}\`). Signed with APK signature schemes v1, v2, and v3 and zipaligned.
+
+          ### Which APK to install?
+          - **Universal** (\`universal\`): works on all Android devices (arm64-v8a, armeabi-v7a, x86, x86_64) — recommended if you are unsure.
+          - **arm64-v8a**: smaller APK for modern 64-bit phones.
+          - **armeabi-v7a**: smaller APK for older 32-bit phones.
+
+          If you previously installed another \`Seal Debug\` APK, uninstall it first before installing this build."

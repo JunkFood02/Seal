@@ -46,6 +46,7 @@ import com.junkfood.seal.ui.page.command.TaskLogPage
 import com.junkfood.seal.ui.page.downloadv2.configure.DownloadDialogViewModel
 import com.junkfood.seal.ui.page.downloadv2.DownloadPageV2
 import com.junkfood.seal.ui.page.settings.SettingsPage
+import com.junkfood.seal.ui.page.settings.advanced.AdvancedDownloadSettingsPage
 import com.junkfood.seal.ui.page.settings.about.AboutPage
 import com.junkfood.seal.ui.page.settings.about.CreditsPage
 import com.junkfood.seal.ui.page.settings.about.SponsorsPage
@@ -205,6 +206,13 @@ fun NavGraphBuilder.settingsGraph(
             DownloadFormatPreferences(onNavigateBack = onNavigateBack) {
                 onNavigateTo(Route.SUBTITLE_PREFERENCES)
             }
+        }
+        animatedComposable(Route.ADVANCED_DOWNLOAD_SETTINGS) {
+            AdvancedDownloadSettingsPage(
+                onNavigateBack = onNavigateBack,
+                onNavigateToTemplates = { onNavigateTo(Route.TEMPLATE) },
+                onNavigateToSubtitlePage = { onNavigateTo(Route.SUBTITLE_PREFERENCES) },
+            )
         }
         animatedComposable(Route.SUBTITLE_PREFERENCES) { SubtitlePreference { onNavigateBack() } }
         animatedComposable(Route.ABOUT) {

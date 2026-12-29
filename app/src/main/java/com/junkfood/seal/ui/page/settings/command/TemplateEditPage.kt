@@ -59,6 +59,7 @@ import com.junkfood.seal.ui.component.LinkButton
 import com.junkfood.seal.ui.component.PasteFromClipBoardButton
 import com.junkfood.seal.ui.component.ShortcutChip
 import com.junkfood.seal.ui.component.TextButtonWithIcon
+import com.junkfood.seal.util.CommandValidator
 import com.junkfood.seal.util.DatabaseUtil
 import com.junkfood.seal.util.PreferenceUtil
 import kotlinx.coroutines.launch
@@ -79,6 +80,9 @@ fun TemplateEditPage(onDismissRequest: () -> Unit, templateId: Int) {
 
     var templateText by remember { mutableStateOf(commandTemplate.template) }
     var templateName by remember { mutableStateOf(commandTemplate.name) }
+    var commandValidationError by remember {
+        mutableStateOf<CommandValidator.ValidationError?>(null)
+    }
     val focusManager = LocalFocusManager.current
     val softwareKeyboardController = LocalSoftwareKeyboardController.current
     var isEditingShortcuts by remember { mutableStateOf(false) }
@@ -101,6 +105,11 @@ fun TemplateEditPage(onDismissRequest: () -> Unit, templateId: Int) {
                     TextButton(
                         modifier = Modifier.padding(end = 8.dp),
                         onClick = {
+                            val validation = CommandValidator.validate(templateText)
+                            if (validation is CommandValidator.ValidationResult.Invalid) {
+                                commandValidationError = validation.error
+                                return@TextButton
+                            }
                             scope.launch {
                                 commandTemplate
                                     .copy(name = templateName, template = templateText)
@@ -146,16 +155,31 @@ fun TemplateEditPage(onDismissRequest: () -> Unit, templateId: Int) {
                         value = LocalTextStyle.current.merge(fontFamily = FontFamily.Monospace)
                     ) {
                         OutlinedTextField(
+                            isError = commandValidationError != null,
                             supportingText = {
-                                Text(text = stringResource(id = R.string.edit_template_desc))
+                                Text(
+                                    text =
+                                        commandValidationError?.let { error ->
+                                            commandValidationErrorText(error)
+                                        } ?: stringResource(id = R.string.edit_template_desc)
+                                )
                             },
                             modifier = Modifier.fillMaxWidth(),
                             value = templateText,
-                            onValueChange = { templateText = it },
+                            onValueChange = {
+                                templateText = it
+                                commandValidationError = null
+                            },
                             trailingIcon = {
                                 if (templateText.isEmpty())
-                                    PasteFromClipBoardButton { templateText = it }
-                                else ClearButton { templateText = "" }
+                                    PasteFromClipBoardButton {
+                                        templateText = it
+                                        commandValidationError = null
+                                    }
+                                else ClearButton {
+                                    templateText = ""
+                                    commandValidationError = null
+                                }
                             },
                             maxLines = 12,
                             minLines = 6,

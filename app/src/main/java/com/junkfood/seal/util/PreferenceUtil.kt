@@ -301,7 +301,52 @@ object PreferenceUtil {
         }
     }
 
+    fun resolveSimpleDownloadType(type: DownloadType?): DownloadType =
+        when (type) {
+            DownloadType.Audio -> DownloadType.Audio
+            DownloadType.Video,
+            DownloadType.Playlist,
+            DownloadType.Command,
+            null -> DownloadType.Video
+        }
+
+    fun getSimpleDownloadType(): DownloadType = resolveSimpleDownloadType(getDownloadType())
+
     fun updateDownloadType(type: DownloadType) = DOWNLOAD_TYPE.updateInt(type.ordinal)
+
+    fun restoreVideoDefaults() {
+        VIDEO_QUALITY.updateInt(IntPreferenceDefaults.getOrElse(VIDEO_QUALITY) { NOT_SPECIFIED })
+        VIDEO_FORMAT.updateInt(IntPreferenceDefaults.getOrElse(VIDEO_FORMAT) { FORMAT_QUALITY })
+        MERGE_OUTPUT_MKV.updateBoolean(false)
+        MERGE_MULTI_AUDIO_STREAM.updateBoolean(false)
+        VIDEO_CLIP.updateBoolean(false)
+        FORMAT_SORTING.updateBoolean(false)
+        SORTING_FIELDS.updateString("")
+        FORMAT_SELECTION.updateBoolean(
+            BooleanPreferenceDefaults.getOrElse(FORMAT_SELECTION) { true }
+        )
+    }
+
+    fun restoreAudioDefaults() {
+        AUDIO_QUALITY.updateInt(0)
+        AUDIO_FORMAT.updateInt(0)
+        AUDIO_CONVERT.updateBoolean(false)
+        AUDIO_CONVERSION_FORMAT.updateInt(
+            IntPreferenceDefaults.getOrElse(AUDIO_CONVERSION_FORMAT) { NOT_SPECIFIED }
+        )
+        USE_CUSTOM_AUDIO_PRESET.updateBoolean(
+            BooleanPreferenceDefaults.getOrElse(USE_CUSTOM_AUDIO_PRESET) { false }
+        )
+        EMBED_METADATA.updateBoolean(BooleanPreferenceDefaults.getOrElse(EMBED_METADATA) { true })
+        CROP_ARTWORK.updateBoolean(false)
+    }
+
+    fun restoreAdvancedDownloadDefaults() {
+        restoreVideoDefaults()
+        restoreAudioDefaults()
+        CUSTOM_COMMAND.updateBoolean(false)
+        DOWNLOAD_TYPE.updateInt(DownloadType.Video.ordinal)
+    }
 
     fun isNetworkAvailableForDownload() =
         CELLULAR_DOWNLOAD.getBoolean() || !App.connectivityManager.isActiveNetworkMetered
