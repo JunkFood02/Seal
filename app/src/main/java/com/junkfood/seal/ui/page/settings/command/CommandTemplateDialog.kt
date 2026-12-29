@@ -55,6 +55,7 @@ import com.junkfood.seal.ui.component.PasteFromClipBoardButton
 import com.junkfood.seal.ui.component.SealDialog
 import com.junkfood.seal.ui.component.SealTextField
 import com.junkfood.seal.ui.component.ShortcutChip
+import com.junkfood.seal.util.CommandValidator
 import com.junkfood.seal.util.DatabaseUtil
 import kotlinx.coroutines.launch
 
@@ -72,6 +73,9 @@ fun CommandTemplateDialog(
     var templateText by remember { mutableStateOf(commandTemplate.template) }
     var templateName by remember { mutableStateOf(commandTemplate.name) }
     var isError by remember { mutableStateOf(false) }
+    var commandValidationError by remember {
+        mutableStateOf<CommandValidator.ValidationError?>(null)
+    }
     AlertDialog(
         icon = { Icon(if (newTemplate) Icons.Outlined.Add else Icons.Outlined.EditNote, null) },
         title = { Text(stringResource(if (newTemplate) R.string.new_template else R.string.edit)) },
@@ -79,9 +83,17 @@ fun CommandTemplateDialog(
         properties = DialogProperties(dismissOnBackPress = true, dismissOnClickOutside = false),
         confirmButton = {
             ConfirmButton {
-                if (templateName.isBlank() || templateName.isEmpty()) {
+                val validation = CommandValidator.validate(templateText)
+                if (templateName.isBlank()) {
                     isError = true
-                } else {
+                }
+                if (validation is CommandValidator.ValidationResult.Invalid) {
+                    commandValidationError = validation.error
+                }
+                if (
+                    templateName.isNotBlank() &&
+                        validation is CommandValidator.ValidationResult.Valid
+                ) {
                     scope.launch {
                         val id =
                             if (newTemplate) {
@@ -133,11 +145,25 @@ fun CommandTemplateDialog(
                     OutlinedTextField(
                         modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
                         value = templateText,
-                        onValueChange = { templateText = it },
+                        onValueChange = {
+                            templateText = it
+                            commandValidationError = null
+                        },
+                        isError = commandValidationError != null,
+                        supportingText =
+                            commandValidationError?.let { error ->
+                                { Text(text = commandValidationErrorText(error)) }
+                            },
                         trailingIcon = {
                             if (templateText.isEmpty())
-                                PasteFromClipBoardButton { templateText = it }
-                            else ClearButton { templateText = "" }
+                                PasteFromClipBoardButton {
+                                    templateText = it
+                                    commandValidationError = null
+                                }
+                            else ClearButton {
+                                templateText = ""
+                                commandValidationError = null
+                            }
                         },
                         label = { Text(stringResource(R.string.custom_command_template)) },
                         maxLines = 12,
@@ -149,6 +175,18 @@ fun CommandTemplateDialog(
         },
     )
 }
+
+@Composable
+internal fun commandValidationErrorText(error: CommandValidator.ValidationError): String =
+    when (error) {
+        CommandValidator.ValidationError.Empty -> stringResource(R.string.command_error_empty)
+        CommandValidator.ValidationError.ForbiddenExecFlag ->
+            stringResource(R.string.command_error_forbidden_exec)
+        is CommandValidator.ValidationError.UnclosedQuote ->
+            stringResource(R.string.command_error_unclosed_quote, error.quoteChar.toString())
+        is CommandValidator.ValidationError.InvalidOptionLine ->
+            stringResource(R.string.command_error_invalid_option_line, error.lineNumber)
+    }
 
 @OptIn(ExperimentalComposeUiApi::class, ExperimentalLayoutApi::class)
 @Composable

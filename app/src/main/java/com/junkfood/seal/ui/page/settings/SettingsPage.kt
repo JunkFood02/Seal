@@ -26,6 +26,7 @@ import androidx.compose.material.icons.rounded.SettingsApplications
 import androidx.compose.material.icons.rounded.SignalCellular4Bar
 import androidx.compose.material.icons.rounded.SignalWifi4Bar
 import androidx.compose.material.icons.rounded.Terminal
+import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.VideoFile
 import androidx.compose.material.icons.rounded.ViewComfy
 import androidx.compose.material.icons.rounded.VolunteerActivism
@@ -193,6 +194,15 @@ fun SettingsPage(onNavigateBack: () -> Unit, onNavigateTo: (String) -> Unit) {
                         else Icons.Rounded.SignalWifi4Bar,
                 ) {
                     onNavigateTo(Route.NETWORK_PREFERENCES)
+                }
+            }
+            item {
+                SettingItem(
+                    title = stringResource(id = R.string.advanced_download_settings),
+                    description = stringResource(id = R.string.advanced_download_settings_desc),
+                    icon = Icons.Rounded.Tune,
+                ) {
+                    onNavigateTo(Route.ADVANCED_DOWNLOAD_SETTINGS)
                 }
             }
             item {

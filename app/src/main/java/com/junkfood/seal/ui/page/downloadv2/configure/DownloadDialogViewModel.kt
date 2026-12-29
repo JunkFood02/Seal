@@ -194,6 +194,7 @@ class DownloadDialogViewModel(private val downloader: DownloaderV2) : ViewModel(
                 preferences = preferences,
             )
         downloader.enqueue(task)
+        hideDialog()
     }
 
     private fun hideDialog() {
