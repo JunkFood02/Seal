@@ -5,6 +5,9 @@ on:
     branches: [ "simplified-download-experience" ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -19,8 +22,11 @@ jobs:
           distribution: 'temurin'
           cache: 'gradle'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Ensure Android SDK 35 is installed
+        run: |
+          SDK_MANAGER="$(command -v sdkmanager || ls "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -n1)"
+          yes | "$SDK_MANAGER" --licenses > /dev/null 2>&1 || true
+          "$SDK_MANAGER" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - uses: gradle/actions/setup-gradle@v3
 
@@ -30,10 +36,23 @@ jobs:
       - name: Run unit tests and build debug APK
         run: ./gradlew :app:testGenericDebugUnitTest :app:assembleGenericDebug -PnoSplits --console=plain
 
-      - name: Upload Debug APK
+      - name: Upload Debug APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: Seal-simplified-debug-apk
           path: app/build/outputs/apk/generic/debug/*.apk
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish pre-release with APK
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v2.0.0-alpha.5-simplified-debug"
+          APK_PATH="$(ls app/build/outputs/apk/generic/debug/*.apk | head -n1)"
+          gh release delete "$TAG" --yes --cleanup-tag || true
+          gh release create "$TAG" "$APK_PATH" \
+            --target "${{ github.sha }}" \
+            --prerelease \
+            --title "Seal Simplified Download Debug APK (v2.0.0-alpha.5)" \
+            --notes "Debug APK (arm64-v8a) built from branch \`simplified-download-experience\` (\`${{ github.sha }}\`)."
