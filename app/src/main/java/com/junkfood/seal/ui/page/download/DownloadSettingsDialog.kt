@@ -212,7 +212,7 @@ fun DownloadSettingDialog(
 
     var showTemplateSelectionDialog by remember { mutableStateOf(false) }
     var showTemplateCreatorDialog by remember { mutableStateOf(false) }
-    var showTemplateEditorDialog by remember { mutableStateOf(false) }
+    var showTemplateEditorDialog by rememberSaveable { mutableStateOf(false) }
 
     var showCookiesDialog by rememberSaveable { mutableStateOf(false) }
 

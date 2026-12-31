@@ -27,9 +27,11 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
@@ -69,8 +71,10 @@ fun CommandTemplateDialog(
     val context = LocalContext.current
     val clipboardManager = LocalClipboardManager.current
     val scope = rememberCoroutineScope()
-    var templateText by remember { mutableStateOf(commandTemplate.template) }
-    var templateName by remember { mutableStateOf(commandTemplate.name) }
+    var templateText by
+        key(commandTemplate.id) { rememberSaveable { mutableStateOf(commandTemplate.template) } }
+    var templateName by
+        key(commandTemplate.id) { rememberSaveable { mutableStateOf(commandTemplate.name) } }
     var isError by remember { mutableStateOf(false) }
     AlertDialog(
         icon = { Icon(if (newTemplate) Icons.Outlined.Add else Icons.Outlined.EditNote, null) },
