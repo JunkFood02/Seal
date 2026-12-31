@@ -44,6 +44,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -89,7 +90,7 @@ fun TaskListPage(onNavigateBack: () -> Unit, onNavigateToDetail: (Int) -> Unit) 
     val view = LocalView.current
 
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
-    var showBottomSheet by remember { mutableStateOf(false) }
+    var showBottomSheet by rememberSaveable { mutableStateOf(false) }
     val sheetState =
         androidx.compose.material.rememberModalBottomSheetState(
             skipHalfExpanded = true,
@@ -161,6 +162,10 @@ fun TaskListPage(onNavigateBack: () -> Unit, onNavigateToDetail: (Int) -> Unit) 
         scope.launch { sheetState.hide() }.invokeOnCompletion { showBottomSheet = false }
     }
 
+    LaunchedEffect(sheetState.isVisible) {
+        if (!sheetState.isVisible) showBottomSheet = false
+    }
+
     BackHandler(showBottomSheet) { onDismissRequest() }
 
     if (showBottomSheet)
@@ -171,7 +176,7 @@ fun TaskListPage(onNavigateBack: () -> Unit, onNavigateToDetail: (Int) -> Unit) 
 
                 var showTemplateSelectionDialog by remember { mutableStateOf(false) }
                 var showTemplateCreatorDialog by remember { mutableStateOf(false) }
-                var showTemplateEditorDialog by remember { mutableStateOf(false) }
+                var showTemplateEditorDialog by rememberSaveable { mutableStateOf(false) }
 
                 val template by
                     remember(
@@ -182,12 +187,12 @@ fun TaskListPage(onNavigateBack: () -> Unit, onNavigateToDetail: (Int) -> Unit) 
                         mutableStateOf(PreferenceUtil.getTemplate())
                     }
 
-                var url by remember { mutableStateOf("") }
-
-                LaunchedEffect(sheetState.targetValue) {
-                    if (sheetState.targetValue == ModalBottomSheetValue.Expanded)
-                        url = matchUrlFromString(clipboardManager.getText()?.text.toString(), true)
-                }
+                var url by
+                    rememberSaveable {
+                        mutableStateOf(
+                            matchUrlFromString(clipboardManager.getText()?.text.toString(), true)
+                        )
+                    }
 
                 Column(Modifier.fillMaxWidth()) {
                     TaskCreatorDialogContent(

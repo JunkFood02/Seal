@@ -524,13 +524,13 @@ private fun ConfigurePage(
     onActionPost: (Action) -> Unit,
 ) {
     val scope = rememberCoroutineScope()
-    var selectedType by remember(config) { mutableStateOf(config.downloadType) }
+    var selectedType by rememberSaveable(config) { mutableStateOf(config.downloadType) }
     var useFormatSelection by remember(config) { mutableStateOf(config.useFormatSelection) }
     val canProceed = selectedType in config.typeEntries
 
     var showTemplateSelectionDialog by remember { mutableStateOf(false) }
     var showTemplateCreatorDialog by remember { mutableStateOf(false) }
-    var showTemplateEditorDialog by remember { mutableStateOf(false) }
+    var showTemplateEditorDialog by rememberSaveable { mutableStateOf(false) }
     val template by
         remember(showTemplateCreatorDialog, showTemplateSelectionDialog, showTemplateEditorDialog) {
             mutableStateOf(PreferenceUtil.getTemplate())
